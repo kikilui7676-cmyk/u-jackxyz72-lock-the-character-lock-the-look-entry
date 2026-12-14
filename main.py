@@ -1,3 +1,10 @@
+"""Character-lock formula: freeze identity anchors before any motion work.
+Repeat the same face, hair, outfit and palette wording in every prompt,
+changing only the action and emotion slots so the model cannot drift.
+Continuity comes from a fixed seed, reference frames and a wardrobe bible,
+while one cloned voice recorded first keeps lip movement and timing honest.
+"""
+
 import os
 from pathlib import Path
 
@@ -15,6 +22,12 @@ def main():
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(FORMULA + "\n", encoding="utf-8")
+
+# Quality control closes the loop: compare each render against the anchor
+# sheet, reject any shot where more than one anchor has wandered, and fix
+# drift by strengthening the reference instead of inventing new adjectives.
+# Sound is checked the same way, with dialogue, music and ambience kept in
+# separate loudness lanes so the voice always sits clearly on top.
 
 if __name__ == "__main__":
     main()
